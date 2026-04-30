@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1F1E" media="(prefers-color-scheme: dark)">
+<title>Manual de etiquetas · Ideamia</title>
+<style>
+:root {
+  --bg-page: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --bg-section: #F1EFE8;
+  --bg-info: #E6F1FB;
+  --text-primary: #1F1F1E;
+  --text-secondary: #5F5E5A;
+  --text-tertiary: #888780;
+  --text-info: #185FA5;
+  --text-success: #3B6D11;
+  --text-danger: #A32D2D;
+  --border-tertiary: rgba(0,0,0,0.08);
+  --border-secondary: rgba(0,0,0,0.15);
+  --border-info: #B5D4F4;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #1F1F1E;
+    --bg-card: #2C2C2A;
+    --bg-section: #2C2C2A;
+    --bg-info: #0C447C;
+    --text-primary: #F1EFE8;
+    --text-secondary: #B4B2A9;
+    --text-tertiary: #888780;
+    --text-info: #85B7EB;
+    --text-success: #97C459;
+    --text-danger: #F09595;
+    --border-tertiary: rgba(255,255,255,0.1);
+    --border-secondary: rgba(255,255,255,0.2);
+    --border-info: #185FA5;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+header {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 0.5px solid var(--border-tertiary);
+}
+.brand {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 6px;
+  color: var(--text-primary);
+}
+.lead {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 560px;
+}
+
+.cat {
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: var(--bg-section);
+  border: 0.5px solid transparent;
+}
+.cat.key {
+  background: var(--bg-info);
+  border-color: var(--border-info);
+}
+.cat-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 0.5px solid var(--border-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.cat.key .num {
+  background: var(--text-info);
+  color: var(--bg-card);
+  border-color: var(--text-info);
+}
+.cat-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.cat-q {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-info);
+  font-weight: 500;
+  border: 0.5px solid var(--border-info);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 0.5px solid;
+  background: transparent;
+  font-family: inherit;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.chip:hover { opacity: 0.8; }
+.chip:active { transform: scale(0.97); }
+.chip.active {
+  box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 3.5px var(--text-primary);
+}
+
+.c-blue { background: #E6F1FB; color: #0C447C; border-color: #185FA5; }
+.c-teal { background: #E1F5EE; color: #085041; border-color: #0F6E56; }
+.c-red { background: #FCEBEB; color: #791F1F; border-color: #A32D2D; }
+.c-purple { background: #EEEDFE; color: #3C3489; border-color: #534AB7; }
+.c-amber { background: #FAEEDA; color: #633806; border-color: #854F0B; }
+.c-coral { background: #FAECE7; color: #712B13; border-color: #993C1D; }
+
+@media (prefers-color-scheme: dark) {
+  .c-blue { background: #0C447C; color: #B5D4F4; border-color: #85B7EB; }
+  .c-teal { background: #085041; color: #9FE1CB; border-color: #5DCAA5; }
+  .c-red { background: #791F1F; color: #F7C1C1; border-color: #F09595; }
+  .c-purple { background: #3C3489; color: #CECBF6; border-color: #AFA9EC; }
+  .c-amber { background: #633806; color: #FAC775; border-color: #EF9F27; }
+  .c-coral { background: #712B13; color: #F5C4B3; border-color: #F0997B; }
+}
+
+.notice {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border-secondary);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 18px;
+  min-height: 240px;
+  scroll-margin-top: 16px;
+}
+.panel-cat {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.panel-name {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 6px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 12px 0;
+  border-top: 0.5px solid var(--border-tertiary);
+}
+.row:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+.k { color: var(--text-secondary); font-weight: 500; }
+.k-yes { color: var(--text-success); }
+.k-no { color: var(--text-danger); }
+.k-go { color: var(--text-info); }
+.v ul { margin: 0; padding-left: 18px; }
+.v li { margin-bottom: 4px; }
+.v .ej { font-style: italic; }
+
+footer {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--border-tertiary);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .wrap { padding: 20px 14px 44px; }
+  h1 { font-size: 19px; }
+  .cat { padding: 12px 14px; }
+  .cat-q { width: 100%; margin-left: 0; margin-top: -4px; }
+  .row { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+  .panel { padding: 16px; }
+}
+
+@media print {
+  body { background: white; }
+  .panel { display: none; }
+  .cat { break-inside: avoid; background: #f5f5f5 !important; }
+  .chip { box-shadow: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">Ideamia · uso interno</div>
+  <h1>Manual de etiquetas del calendario</h1>
+  <p class="lead">Tocá cualquier etiqueta para ver cuándo usarla, cuándo no y un ejemplo concreto. Una tarjeta puede llevar varias.</p>
+</header>
+
+<section class="cat">
+  <div class="cat-h">
+    <span class="num">1</span>
+    <span class="cat-name">Origen</span>
+    <span class="cat-q">¿lo pidió el cliente?</span>
+  </div>
+  <div class="chips">
+    <button class="chip c-blue" data-id="cliente">Pedido del cliente</button>
+  </div>
+</section>
+
+<section class="cat">
+  <div class="cat-h">
+    <span class="num">2</span>
+    <span class="cat-name">Formato</span>
+    <span class="cat-q">elegir uno</span>
+  </div>
+  <div class="chips">
+    <button class="chip c-teal" data-id="reel">Reel</button>
+    <button class="chip c-teal" data-id="carrusel">Carrusel</button>
+    <button class="chip c-teal" data-id="post">Post</button>
+    <button class="chip c-teal" data-id="historia">Historia</button>
+  </div>
+</section>
+
+<section class="cat">
+  <div class="cat-h">
+    <span class="num">3</span>
+    <span class="cat-name">Prioridad</span>
+    <span class="cat-q">solo si es real</span>
+  </div>
+  <div class="chips">
+    <button class="chip c-red" data-id="urgente">Urgente</button>
+  </div>
+</section>
+
+<section class="cat key">
+  <div class="cat-h">
+    <span class="num">4</span>
+    <span class="cat-name">Derivación</span>
+    <span class="badge">la más importante</span>
+    <span class="cat-q">¿a qué tablero va al aprobar?</span>
+  </div>
+  <div class="chips">
+    <button class="chip c-purple" data-id="guiones">Guiones</button>
+    <button class="chip c-purple" data-id="produccion">Directo a producción</button>
+    <button class="chip c-purple" data-id="filmmaker">Contenido H. Filmmaker</button>
+    <button class="chip c-purple" data-id="cm">CM</button>
+    <button class="chip c-purple" data-id="diseno">Diseño</button>
+  </div>
+  <div class="notice">Solo una por tarjeta. Define el flujo de trabajo: tocá cada chip para ver el caso concreto.</div>
+</section>
+
+<section class="cat">
+  <div class="cat-h">
+    <span class="num">5</span>
+    <span class="cat-name">Automatización / Interacción</span>
+    <span class="cat-q">si aplica</span>
+  </div>
+  <div class="chips">
+    <button class="chip c-amber" data-id="manychat">Manychat</button>
+    <button class="chip c-amber" data-id="i">(i)</button>
+  </div>
+</section>
+
+<section class="cat">
+  <div class="cat-h">
+    <span class="num">6</span>
+    <span class="cat-name">Canal</span>
+    <span class="cat-q">¿específico de FB?</span>
+  </div>
+  <div class="chips">
+    <button class="chip c-blue" data-id="facebook">Facebook</button>
+  </div>
+</section>
+
+<section class="cat">
+  <div class="cat-h">
+    <span class="num">7</span>
+    <span class="cat-name">Colaboración / Etiquetar</span>
+    <span class="cat-q">si hay otra cuenta</span>
+  </div>
+  <div class="chips">
+    <button class="chip c-coral" data-id="colab">Colaboración / Etiquetar</button>
+  </div>
+</section>
+
+<div class="panel" id="panel"></div>
+
+<footer>
+  Ideamia · v1 · cualquier duda, preguntar antes de mover la tarjeta a Aprobado.
+</footer>
+
+</div>
+
+<script>
+const labels = {
+  cliente: { name: 'Pedido del cliente', cat: 'Origen', cuando: ['La idea nace de una reunión, mensaje o pedido directo del cliente.', 'Aplica a objetivos puntuales, reportes pedidos, ejecuciones específicas.'], nocuando: ['Ideas internas del equipo, promos propias, contenido recurrente o plantillas que ya tenemos.'], ejemplo: 'El cliente pide en la reunión semanal un reel destacando el nuevo producto.' },
+  reel: { name: 'Reel', cat: 'Formato', cuando: ['Pieza en formato video vertical para feed.'], nocuando: ['Stories, posts estáticos, carruseles.'], ejemplo: 'Video de 30 segundos mostrando el step-by-step de un producto.' },
+  carrusel: { name: 'Carrusel', cat: 'Formato', cuando: ['Pieza con varias slides en feed (mínimo 2).'], nocuando: ['Una sola imagen → es Post. Video vertical → es Reel.'], ejemplo: 'Tips numerados, antes y después, comparativas.' },
+  post: { name: 'Post', cat: 'Formato', cuando: ['Pieza estática de feed con una sola placa.'], nocuando: ['Si tiene 2+ slides → Carrusel. Si es video vertical → Reel.'], ejemplo: 'Anuncio de novedad con una sola placa.' },
+  historia: { name: 'Historia', cat: 'Formato', cuando: ['Contenido efímero (24 hs) en stories.'], nocuando: ['Contenido permanente para feed.'], ejemplo: 'Sticker de pregunta, behind the scenes, encuesta del día.' },
+  urgente: { name: 'Urgente', cat: 'Prioridad', cuando: ['La tarjeta debe resolverse en 24 a 36 hs.', 'Es realmente prioritario para el cliente o el negocio.'], nocuando: ['Pedidos rutinarios o trabajo que no es urgente real (rompe el sistema).'], ejemplo: 'El cliente avisa una promo flash que arranca mañana.' },
+  guiones: { name: 'Guiones', cat: 'Derivación', cuando: ['Es un Reel que necesita guion antes de grabarse.', 'Va a contar una historia, dar tips, explicar algo: necesita estructura escrita.'], nocuando: ['Reels de referencia, memes, tendencias o conceptos visuales simples.', 'Cualquier formato que NO sea Reel.'], ejemplo: 'Reel "5 errores al elegir cortes para la parrilla" → primero hay que escribir el guion.', deriva: 'Tablero del Copywriter, sección "Guiones a realizar".' },
+  produccion: { name: 'Directo a producción', cat: 'Derivación', cuando: ['Es un Reel que NO necesita guion.', 'Referencias, tendencias, memes, conceptos visuales simples.'], nocuando: ['Reels narrativos o explicativos (esos van a Guiones).', 'Pedidos al filmmaker en visita (esos van a Contenido H. Filmmaker).'], ejemplo: 'Replicar una tendencia de TikTok con audio del momento.', deriva: 'Tablero de Producción (sin pasar por Copy).' },
+  filmmaker: { name: 'Contenido H. Filmmaker', cat: 'Derivación', cuando: ['Pedidos al filmmaker / content creator vinculados a contenido orgánico.', 'Cuando el filmmaker visita la empresa: historias, promos, lo que necesitemos producir en sitio.'], nocuando: ['Reels que se guionan y se filman después → Guiones.', 'Tendencias o referencias sin filmmaker → Directo a producción.'], ejemplo: 'Filmmaker va a la sucursal: registra cocina, packaging, atención.', deriva: 'Tablero de Producción.' },
+  cm: { name: 'CM', cat: 'Derivación', cuando: ['Historias de interacción (sticker pregunta, encuesta, link, dinámica).', 'Repost / UGC que el CM puede subir directo.', 'Piezas con plantilla ya existente.', 'Acciones que dependen del momento (sticker, link, encuesta del día).'], nocuando: ['Cuando hay que diseñar algo nuevo desde cero → Diseño.', 'Cuando hay que producir contenido (filmar, grabar) → Producción.'], ejemplo: 'Repost de un cliente etiquetando la marca, o lanzar una caja de preguntas.', deriva: 'Tablero del Community Manager (sin pasar por Diseño).' },
+  diseno: { name: 'Diseño', cat: 'Derivación', cuando: ['Flujo normal: una pieza nueva que hay que diseñar desde cero o adaptar.', 'Cualquier pieza estática que no tenga plantilla y no sea ninguno de los otros casos.'], nocuando: ['Reels (van a Guiones o Directo a producción).', 'Lo que sube el CM directo, o pedidos al filmmaker.'], ejemplo: 'Carrusel nuevo de tips, post de aniversario, placa de promo.', deriva: 'Tablero del Diseñador.' },
+  manychat: { name: 'Manychat', cat: 'Automatización', cuando: ['La pieza tiene una automatización asociada: comentarios, DM, keyword.', 'Es OBLIGATORIA marcarla si hay flujo automatizado.'], nocuando: ['Si no hay automatización configurada.'], ejemplo: 'Reel con CTA "Comentá PROMO y te llega el link por DM".' },
+  i: { name: '(i)', cat: 'Interacción', cuando: ['La pieza requiere interacción en vivo y no se puede programar automático.', 'Lleva link, encuesta, caja de preguntas, dinámica, sticker activo.'], nocuando: ['Piezas estáticas sin interacción.'], ejemplo: 'Historia con caja de preguntas o encuesta de compra.', regla: 'Si la pieza tiene interacción + automatización → llevar (i) + Manychat juntas.' },
+  facebook: { name: 'Facebook', cat: 'Canal', cuando: ['La pieza está pensada específicamente para Facebook.', 'O necesita adaptación al feed/formato de FB.'], nocuando: ['Piezas exclusivas de Instagram o de stories.'], ejemplo: 'Carrusel adaptado para FB con texto más largo.' },
+  colab: { name: 'Colaboración / Etiquetar', cat: 'Colaboración', cuando: ['La publicación requiere colaboración (collab post).', 'O hay que etiquetar a otra cuenta en la pieza/historia/comentario.'], nocuando: ['Si no hay otra cuenta involucrada.'], ejemplo: 'Reel collab con otra marca aliada.', regla: 'SIEMPRE escribir en la descripción de la tarjeta: la cuenta exacta (@usuario), si es collab o solo etiqueta, y aclaraciones (ej.: "esperar confirmación", "etiquetar en primer comentario").' }
+};
+
+const panel = document.getElementById('panel');
+const chips = document.querySelectorAll('.chip');
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderPanel(id) {
+  const l = labels[id];
+  if (!l) return;
+  let html = '';
+  html += '<div class="panel-cat">' + escapeHTML(l.cat) + '</div>';
+  html += '<h2 class="panel-name">' + escapeHTML(l.name) + '</h2>';
+  html += '<div class="row"><div class="k k-yes">Cuándo SÍ</div><div class="v"><ul>' + l.cuando.map(x => '<li>' + escapeHTML(x) + '</li>').join('') + '</ul></div></div>';
+  html += '<div class="row"><div class="k k-no">Cuándo NO</div><div class="v"><ul>' + l.nocuando.map(x => '<li>' + escapeHTML(x) + '</li>').join('') + '</ul></div></div>';
+  html += '<div class="row"><div class="k">Ejemplo</div><div class="v ej">' + escapeHTML(l.ejemplo) + '</div></div>';
+  if (l.deriva) html += '<div class="row"><div class="k k-go">Va a</div><div class="v">' + escapeHTML(l.deriva) + '</div></div>';
+  if (l.regla) html += '<div class="row"><div class="k">Regla</div><div class="v">' + escapeHTML(l.regla) + '</div></div>';
+  panel.innerHTML = html;
+}
+
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderPanel(chip.dataset.id);
+    if (window.innerWidth < 720) {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+renderPanel('guiones');
+document.querySelector('.chip[data-id="guiones"]').classList.add('active');
+</script>
+</body>
+</html>
